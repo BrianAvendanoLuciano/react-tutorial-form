@@ -9,6 +9,14 @@ export default function Login() {
     password: "",
   });
 
+  const [didEdit, setDidEdit] = useState({
+    email: false,
+    password: false,
+  });
+  
+
+  const isInvalidEmail = didEdit.email && !enteredValues.email.includes('@')
+
   const handleSubmit = (event) => {
     event.preventDefault();
     console.log("submitted");
@@ -17,11 +25,23 @@ export default function Login() {
   };
 
   const handleInputChange = (identifier, event) => {
-    setEnteredValues((pre) => ({
-      ...preview,
+    setEnteredValues((prev) => ({
+      ...prev,
       [identifier]: event.target.value,
     }));
+
+     setDidEdit((prev) => ({
+      ...prev,
+      [identifier]: false,
+    }));
   };
+
+  const handleInputBlur = (identifier) => {
+     setDidEdit((prev) => ({
+      ...prev,
+      [identifier]: true,
+    }));
+  }
 
   // const handleEmailChange = (event) => {
   //   setEnteredEmail(event.target.value);
@@ -42,9 +62,11 @@ export default function Login() {
             id="email"
             type="email"
             name="email"
+            onBlur={() => handleInputBlur("email")}
             onChange={(e) => handleInputChange("email", e)}
             value={enteredValues.email}
           />
+          <div className="control-error">{isInvalidEmail && <p>Please enter a valid email address</p>}</div>
         </div>
 
         <div className="control no-margin">
